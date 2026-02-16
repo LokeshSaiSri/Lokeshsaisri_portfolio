@@ -1,10 +1,12 @@
 "use client";
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Mail, Smartphone, MapPin, Share2, Download, MousePointer2 } from 'lucide-react';
 import { jsPDF } from "jspdf";
+import ContactModal from '../ui/ContactModal';
 
 const Footer = () => {
+    const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
     const handleDownloadResume = () => {
         const doc = new jsPDF();
@@ -101,7 +103,7 @@ const Footer = () => {
     return (
         <footer className="bg-offblack text-stark px-6 py-24 md:px-12 relative overflow-hidden border-t-4 border-ochre">
 
-            <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-end relative z-10">
+            <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-end relative z-50">
                 <div>
                     <h2 className="text-5xl md:text-7xl font-black tracking-tighter mb-8 leading-none">
                         READY TO<br />
@@ -144,7 +146,7 @@ const Footer = () => {
                 </div>
 
                 <div className="flex flex-col items-start md:items-end w-full">
-                    <div className="bg-stark/5 border border-stark/10 p-8 w-full max-w-md backdrop-blur-sm relative">
+                    <div className="bg-stark/5 border border-stark/10 p-8 w-full max-w-md backdrop-blur-sm relative z-50">
                         <div className="absolute -top-1 -right-1 w-3 h-3 bg-cobalt" />
                         <div className="absolute -bottom-1 -left-1 w-3 h-3 bg-ochre" />
 
@@ -153,10 +155,14 @@ const Footer = () => {
                             Open to full-time opportunities and freelance contracts.
                             Let's build the future of intelligent web.
                         </p>
-                        <a href="mailto:lokeshsaisriganapaneni@gmail.com" className="w-full bg-cobalt hover:bg-white hover:text-cobalt text-white py-4 font-bold tracking-widest uppercase transition-all duration-300 flex justify-center items-center gap-2 group" data-cursor="hover">
+                        <button
+                            onClick={() => setIsContactModalOpen(true)}
+                            className="relative z-50 w-full bg-cobalt hover:bg-white hover:text-cobalt text-white py-4 font-bold tracking-widest uppercase transition-all duration-300 flex justify-center items-center gap-2 group cursor-pointer"
+                            data-cursor="hover"
+                        >
                             Initiate Contact
                             <MousePointer2 className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                        </a>
+                        </button>
                     </div>
 
                     <div className="mt-12 w-full flex justify-between items-end border-t border-stark/10 pt-4">
@@ -172,6 +178,8 @@ const Footer = () => {
                     </div>
                 </div>
             </div>
+
+            <ContactModal isOpen={isContactModalOpen} onClose={() => setIsContactModalOpen(false)} />
         </footer>
     );
 };
